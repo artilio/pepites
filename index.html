@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pépites">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
 <style>
-@font-face{font-family:Kiffy;src:url(kiff.woff2) format("woff2");font-display:block}.kf{font-family:Kiffy,Georgia,serif;font-weight:400;color:var(--pk)}
-:root{color-scheme:light;--p:#e0114a;--pk:#ff2d55;--ink:#111;--g:#6d6d72;--l:#e6e6ea;--f:#f5f5f7}
+@font-face{font-family:Kiffy;src:url(kiff.woff2) format("woff2");font-display:block}.kf{font-family:Kiffy,Georgia,serif;font-weight:400;color:#bd7d00}
+:root{color-scheme:light;--p:#1f1b16;--pk:#eaa90c;--d:#855600;--ink:#1f1b16;--g:#6d6d72;--l:#e6e6ea;--f:#f5f5f7}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.4 -apple-system,"SF Pro Text","Helvetica Neue",Inter,Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;min-height:44px}
@@ -15,7 +15,7 @@ input,textarea{width:100%;background:var(--f);border:1px solid transparent;borde
 input:focus,textarea:focus{border-color:var(--pk);outline:0}:focus-visible{outline:2px solid var(--pk);outline-offset:2px}
 h1,h2,h3,p{margin:0}h1{font-size:19px;font-weight:600}h1.kf{font-size:25px;line-height:1}.au h2.kf{font-size:44px;line-height:1.1}h2{font-size:22px;font-weight:600;letter-spacing:-.01em}h3{font-size:17px;font-weight:600}
 svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.w{max-width:600px;margin:auto;padding-inline:16px}.g{color:var(--g)}.s{font-size:14px}.pk{color:var(--p)}
+.w{max-width:600px;margin:auto;padding-inline:16px}.g{color:var(--g)}.s{font-size:14px}.pk{color:var(--d)}.gd{color:var(--pk)}
 .cta{background:var(--p);color:#fff;border-radius:10px;font-weight:600;padding:0 18px;width:100%;min-height:48px}.cta:disabled{opacity:.5}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -25,31 +25,31 @@ header{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid v
 header .w{display:grid;grid-template-columns:72px 1fr 72px;align-items:center;height:50px;text-align:center}
 #back{justify-self:start;color:var(--p);display:flex;align-items:center}#inv{justify-self:end;color:var(--p)}
 #brand{display:flex;align-items:center;justify-content:center;gap:8px}
-#demo{background:#fff0f3;color:#8a0a2e;font-size:14px;padding:8px 0}
+#demo{background:#fdf5dc;color:#5f4000;font-size:14px;padding:8px 0}
 #app{padding-bottom:150px}
 </style>
-<header><div class="w"><button id="back" aria-label="Retour" hidden><svg width="24" height="24" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><span></span><div id="brand"><svg width="26" height="26" viewBox="0 0 64 64" style="stroke:none" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#ff2d55"/><path d="M21 17h22l10 12-21 20L11 29z" fill="#fff"/><path d="M11 29h42M25 29l7 20 7-20M25 29l7-12 7 12" fill="none" stroke="#ff2d55" stroke-width="2.4"/></svg><h1 id="ttl" class="kf">Pépites</h1></div><button id="inv" class="s">Inviter</button></div></header>
+<header><div class="w"><button id="back" aria-label="Retour" hidden><svg width="24" height="24" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><span></span><div id="brand"><svg width="26" height="26" viewBox="0 0 64 64" style="stroke:none" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1f1b16"/><path d="M21 17h22l10 12-21 20L11 29z" fill="#f7bd22"/><path d="M11 29h42M25 29l7 20 7-20M25 29l7-12 7 12" fill="none" stroke="#1f1b16" stroke-width="2.4"/></svg><h1 id="ttl" class="kf">Pépites</h1></div><button id="inv" class="s">Inviter</button></div></header>
 <div id="demo" hidden><div class="w">Aperçu : amis et avis inventés. Rien n’est enregistré et les pochettes apparaîtront sur le vrai site.</div></div>
 <main id="app" class="w"><p class="g" style="padding:32px 0">Chargement…</p></main>
 <style>
 .po{padding:14px 0 6px;border-bottom:1px solid var(--l)}
 .hd{display:flex;align-items:center;gap:10px}.hd b{font-weight:600}
-.av{flex:none;width:38px;height:38px;border-radius:50%;background:#ffe3e9;color:#a30d38;display:grid;place-items:center;font-weight:600}
+.av{flex:none;width:38px;height:38px;border-radius:50%;background:#fbeec4;color:#6b4700;display:grid;place-items:center;font-weight:600}
 .lk{min-height:0;text-align:left;overflow-wrap:anywhere}
 .tx{margin:8px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
 .so{display:flex;align-items:center;gap:12px;width:100%}
 .so .in{flex:1;text-align:left;min-height:56px}.so .in>*{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .so.ca{position:relative;isolation:isolate;overflow:hidden;background:var(--f);border-radius:12px;padding:8px}
 .bgc{position:absolute;inset:0;z-index:-1}.bgc img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:blur(5px) brightness(.85);transform:scale(1.08)}.bgc::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000000b8,#00000085 60%,#0000004d)}
-.so.ca:has(.bgc) .in,.so.ca:has(.bgc) .in .g{color:#fff;text-shadow:0 1px 3px #000a}.so.ca:has(.bgc) .in .pk{color:#ffb3c4}
+.so.ca:has(.bgc) .in,.so.ca:has(.bgc) .in .g{color:#fff;text-shadow:0 1px 3px #000a}.so.ca:has(.bgc) .in .gd{color:#ffcf4a}
 .cv{position:relative;flex:none;width:56px;height:56px;border-radius:6px;overflow:hidden;background:#ececf0;color:#a9a9b2;display:grid;place-items:center;min-height:0}
 .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cv i{position:absolute;inset:auto 4px 4px auto;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--p);display:grid;place-items:center;box-shadow:0 1px 3px #0003}
 .cv i svg{width:12px;height:12px;fill:currentColor;stroke:none}
 .ac{display:flex;gap:22px;align-items:center}.ac button{display:flex;align-items:center;gap:6px;color:var(--g);font-size:14px}
-.ac [aria-pressed=true]{color:var(--p)}.ac .h[aria-pressed=true] svg{fill:currentColor}.ac .x{margin-left:auto}
+.ac [aria-pressed=true]{color:var(--d)}.ac .h[aria-pressed=true]{color:#c98a00}.ac .h[aria-pressed=true] svg{fill:currentColor}.ac .x{margin-left:auto}
 .ev{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--l);font-size:15px}.ev .cv{width:44px;height:44px}.ev .av{width:30px;height:30px;font-size:14px}.ev div{flex:1;overflow-wrap:anywhere}
-.st{color:var(--p);letter-spacing:1px;white-space:nowrap}.st em{color:#c9c9cf;font-style:normal}
+.st{color:var(--pk);letter-spacing:1px;white-space:nowrap}.st em{color:#c9c9cf;font-style:normal}
 .seg{display:flex;border:1px solid var(--p);border-radius:8px;overflow:hidden;margin:16px 0 8px}.seg button{flex:1;font-size:14px;min-height:36px;color:var(--p);border-left:1px solid var(--p)}.seg button:first-child{border:0}.seg [aria-pressed=true]{background:var(--p);color:#fff}
 .li{display:flex;align-items:center;gap:10px;padding:4px 0}.li .n{width:22px;text-align:center;color:var(--g);flex:none}.li .so{flex:1}
 .pf{display:flex;align-items:center;gap:16px;padding:22px 0 4px}.pf .av{width:76px;height:76px;font-size:32px}
@@ -60,13 +60,13 @@ h2.k{margin-top:24px}
 .ce{text-align:center;overflow-wrap:anywhere}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.two button,.two a{border:1px solid var(--p);color:var(--p);border-radius:10px;font-weight:600;font-size:15px;display:grid;place-items:center;min-height:46px;text-decoration:none;text-align:center;padding:4px}
 .two [aria-pressed=true],.two .f{background:var(--p);color:#fff}
-.sts{display:flex;justify-content:center;gap:4px}.sts button{width:48px;font-size:32px;line-height:1;color:#c9c9cf}.sts .o{color:var(--p)}
-.rv{padding:14px 0;border-bottom:1px solid var(--l)}.rv blockquote{margin:8px 0;padding:0;font-size:19px;font-weight:600;color:var(--p);overflow-wrap:anywhere}
+.sts{display:flex;justify-content:center;gap:4px}.sts button{width:48px;font-size:32px;line-height:1;color:#c9c9cf}.sts .o{color:var(--pk)}
+.rv{padding:14px 0;border-bottom:1px solid var(--l)}.rv blockquote{margin:8px 0;padding:0;font-size:19px;font-weight:600;color:var(--d);overflow-wrap:anywhere}
 iframe{width:100%;height:175px;border:0;border-radius:10px;margin-top:4px}
 #pl{position:fixed;inset:auto 0 calc(58px + env(safe-area-inset-bottom));background:#fbfbfd;border-top:1px solid var(--l);z-index:3}
 #pl .w{display:flex;align-items:center;gap:10px;height:58px}#pl .cv{width:42px;height:42px}#pl div.in{flex:1;font-size:14px}#pl div.in>*{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pl button{width:44px;color:var(--p)}#pb{position:absolute;top:-1px;left:0;height:2px;background:var(--pk);width:0}
 nav{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--l);z-index:3;padding-bottom:env(safe-area-inset-bottom)}nav .w{display:flex;height:57px}
-nav button{flex:1;font-size:12px;color:var(--g);display:grid;place-items:center;align-content:center;gap:2px}nav [aria-current=page]{color:var(--p)}
+nav button{flex:1;font-size:12px;color:var(--g);display:grid;place-items:center;align-content:center;gap:2px}nav [aria-current=page]{color:var(--ink);font-weight:600}
 </style>
 <div id="pl" hidden><div id="pb"></div><div class="w"><span class="cv"></span><div class="in"><b></b><span class="g">Extrait fourni par iTunes</span></div><button id="pp" aria-label="Lecture ou pause"></button><button id="px" aria-label="Fermer le lecteur"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div></div>
 <nav aria-label="Menu" hidden><div class="w">
@@ -79,7 +79,7 @@ dialog{border:0;padding:0;width:100%;max-width:600px;max-height:92dvh;margin:aut
 @media(min-width:640px){dialog{margin:auto;border-radius:16px}}
 dialog .w{padding-block:16px calc(20px + env(safe-area-inset-bottom))}.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.dh button{color:var(--p)}
 label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}.ck{display:flex;align-items:center;gap:10px;font-weight:400;font-size:16px;min-height:44px;margin:0}.ck input{width:22px;height:22px;accent-color:var(--p);flex:none}
-.er{color:var(--p);margin:10px 0;min-height:20px;font-size:14px}
+.er{color:#b3261e;margin:10px 0;min-height:20px;font-size:14px}
 #toast{position:fixed;left:50%;bottom:140px;transform:translateX(-50%);background:#222;color:#fff;border-radius:20px;padding:10px 18px;font-size:14px;z-index:9;width:max-content;max-width:90vw}
 .au{max-width:360px;margin:auto;padding:48px 0}.au svg{display:block;margin:0 auto 14px}
 .ho{padding:30px 0 40px;text-align:center}.ho .kf{font-size:58px;line-height:1.1}.ho h2:not(.kf){font-size:clamp(28px,8vw,40px);line-height:1.12;font-weight:700;letter-spacing:-.025em;max-width:480px;margin:22px auto 10px;text-wrap:balance}
@@ -146,7 +146,7 @@ async function imp(){const l=lfOf(me);if(!l)return toast('Tes écoutes arrivent.
  toast(k?k+' son'+(k>1?'s ajoutés':' ajouté')+' à ta playlist.':'Aucun nouveau son à ajouter.')}
 // ---- écrans
 function post(p){const L=T.likes.filter(l=>l.post_id===p.id),R=T.reviews.filter(r=>r.song_id===p.song_id).length,a=avg(p.song_id),on=L.some(l=>l.user_id===me),d=has('discovery',p.song_id);
- return `<article class="po"><div class="hd">${av(p.user_id)}<div>${who(p.user_id)}<div class="g s">${ago(p.at)}</div></div></div><p class="tx"${p.text?'':' hidden'}>${E(p.text)}</p>${sg(song(p.song_id),a?`<span class="pk">★</span> ${fr(a.v)} · ${a.n} note${a.n>1?'s':''}`:'')}
+ return `<article class="po"><div class="hd">${av(p.user_id)}<div>${who(p.user_id)}<div class="g s">${ago(p.at)}</div></div></div><p class="tx"${p.text?'':' hidden'}>${E(p.text)}</p>${sg(song(p.song_id),a?`<span class="gd">★</span> ${fr(a.v)} · ${a.n} note${a.n>1?'s':''}`:'')}
  <div class="ac"><button class="h" data-a="like" data-i="${E(p.id)}" aria-pressed="${on}" aria-label="J’aime"><svg width="21" height="21" viewBox="0 0 24 24"><path d="M12 20S3 15 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 15 12 20 12 20z"/></svg>${L.length||''}</button>
  <button data-a="review" data-i="${E(p.song_id)}" aria-label="Donner mon avis"><svg width="21" height="21" viewBox="0 0 24 24"><path d="M4 5h16v11h-9l-4 4v-4H4z"/></svg>${R||''}</button>
  <button data-a="disc" data-i="${E(p.song_id)}" data-v="${E(p.user_id)}" aria-pressed="${d}">${d?'Dans mes découvertes':'+ Découvertes'}</button>${p.user_id===me?`<button class="x" data-a="rm" data-i="${E(p.id)}">Supprimer</button>`:''}</div></article>`}
@@ -161,7 +161,7 @@ function discover(){const wk=Date.now()-6048e5,mineS=new Set([...T.library.filte
  const pts=s=>T.ratings.filter(r=>r.song_id===s.id&&new Date(r.at)>wk).reduce((a,r)=>a+r.stars-2,0)+T.likes.filter(l=>new Date(l.at)>wk&&T.posts.find(p=>p.id===l.post_id)?.song_id===s.id).length;
  const top=T.songs.map(s=>({s,p:pts(s)})).filter(x=>x.p>0).sort((a,b)=>b.p-a.p).slice(0,10).map(x=>x.s),nw=[...new Set([...T.posts].sort(desc).map(p=>p.song_id))].filter(s=>!mineS.has(s)).slice(0,20).map(song);
  return `<h2 class="k">Mes amis</h2><div class="fr">${T.profiles.map(p=>`<button data-a="user" data-i="${E(p.id)}">${av(p.id)}<span>${p.id===me?'Moi':E(p.username)}</span></button>`).join('')}</div>
- <h2 class="k">Top de la semaine</h2>${top.length?list(top,s=>{const a=avg(s.id);return a?`<span class="pk">★</span> ${fr(a.v)}`:''},1):em('Notez des sons pour créer le classement.')}
+ <h2 class="k">Top de la semaine</h2>${top.length?list(top,s=>{const a=avg(s.id);return a?`<span class="gd">★</span> ${fr(a.v)}`:''},1):em('Notez des sons pour créer le classement.')}
  <h2 class="k">Pas encore chez toi</h2>${nw.length?list(nw):em('Tu as déjà tout découvert.')}`}
 function user(u){if(!T.profiles.some(p=>p.id===u))return em('Ce profil n’existe pas.');const g=segs[u]||'posts',L=k=>T.library.filter(l=>l.user_id===u&&l.kind===k).sort(desc),P=T.posts.filter(p=>p.user_id===u).sort(desc),I=u===me;
  const body={posts:()=>P.map(post).join('')||em(I?'Tu n’as encore rien partagé.':'Aucun post.',I&&'Partager un son'),
@@ -179,7 +179,7 @@ function songV(i){const s=song(i),a=avg(i),m=T.ratings.find(r=>r.song_id===i&&r.
  ${full===i?DEMO?'<p class="g s ce">Le lecteur Apple Music s’affichera ici sur le vrai site.</p>':`<iframe title="Lecteur Apple Music" allow="autoplay *; encrypted-media *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="${E(e)}"></iframe>`:''}
  <h3 class="ce" style="margin-top:18px">Ta note</h3><div class="sts">${[1,2,3,4,5].map(n=>`<button data-a="rate" data-i="${E(i)}" data-v="${n}" class="${n<=m?'o':''}" aria-label="${n} étoile${n>1?'s':''}" aria-pressed="${n===m}">★</button>`).join('')}</div>
  <div class="two"><button data-a="review" data-i="${E(i)}">Commenter</button><button data-a="lyric" data-i="${E(i)}">Citer une parole</button></div><h2 class="k">Les avis</h2>${revs(i)||em('Sois le premier à donner ton avis.')}`}
-const auth=(h,b)=>`<div class="au"><svg width="76" height="76" viewBox="0 0 64 64" style="stroke:none" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#ff2d55"/><path d="M21 17h22l10 12-21 20L11 29z" fill="#fff"/><path d="M11 29h42M25 29l7 20 7-20M25 29l7-12 7 12" fill="none" stroke="#ff2d55" stroke-width="2.4"/></svg><h2 class="ce${h==='Pépites'?' kf':''}">${h}</h2>${b}</div>`;
+const auth=(h,b)=>`<div class="au"><svg width="76" height="76" viewBox="0 0 64 64" style="stroke:none" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1f1b16"/><path d="M21 17h22l10 12-21 20L11 29z" fill="#f7bd22"/><path d="M11 29h42M25 29l7 20 7-20M25 29l7-12 7 12" fill="none" stroke="#1f1b16" stroke-width="2.4"/></svg><h2 class="ce${h==='Pépites'?' kf':''}">${h}</h2>${b}</div>`;
 let mode='app',html='';
 function draw(){if(mode!=='app')return;const r=location.hash.slice(1)||'feed',[k,...x]=r.split('-'),id=x.join('-');
  if(cur!==r){cur=r;if(k!=='s'||full!==id)full=null;scrollTo(0,0)}
