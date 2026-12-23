@@ -275,7 +275,7 @@ async function news(force){if(DEMO||nst==='load')return;const ids=basis(),key=me
   if(!nst)try{localStorage.neuf=JSON.stringify({key,at:Date.now(),n:NEW,h:HOT})}catch{}}
  [...NEW,...HOT].forEach(x=>{const{rel,...o}=x;X[x.id]=o});draw()}
 async function actus(){if(DEMO||NEWS)return;try{const{data,error}=await sb.rpc('music_news');if(error)throw error;const tx=t=>new DOMParser().parseFromString(String(t||'').replace(/^\s*<!\[CDATA\[|\]\]>\s*$/g,''),'text/html').body.textContent.trim();
-  NEWS=(data||[]).map(n=>({t:tx(n.t),l:tx(n.l),s:n.s,at:new Date(n.d)})).filter(n=>n.t&&safe(n.l)&&!isNaN(n.at)).sort((a,b)=>b.at-a.at)}catch(e){console.warn(e);NEWS=[]}draw()}
+  NEWS=(data||[]).map(n=>({t:tx(n.t),l:tx(n.l),s:n.s,at:new Date(n.d)})).filter(n=>n.t&&safe(n.l)&&!isNaN(n.at)&&Date.now()-n.at<45*day).sort((a,b)=>b.at-a.at)}catch(e){console.warn(e);NEWS=[]}draw()}
 const rel=x=>'Sorti le '+new Date(x.rel).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
 function neuf(){if(DEMO)return em('Les vraies sorties s’affichent sur le site en ligne.');if(nst==='load')return '<p class="g" style="padding:24px 0">Je cherche les dernières sorties…</p>';if(nst==='err')return '<div class="em"><p>Les sorties ne se chargent pas.</p><button class="cta" data-a="renew">Réessayer</button></div>';
  const o=owned(),n=NEW.filter(s=>!o(s)),h=HOT.filter(s=>!o(s)&&!n.some(y=>y.id===s.id));
