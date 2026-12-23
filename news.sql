@@ -13,7 +13,7 @@ begin
       for it in select m[1] from regexp_matches(r.content, '<item[^>]*?>(.*?)</item>', 'g') m loop
         exit when n >= 10;
         continue when f.filtre and it !~* '<category>[^/]*(musique|rap|music|song|album|afrobeats)';
-        items := items || jsonb_build_object('s', f.s, 't', left(substring(it from '<title>(.*?)</title>'), 300), 'l', left(btrim(substring(it from '<link>(.*?)</link>')), 500), 'd', substring(it from '<pubDate>(.*?)</pubDate>'));
+        items := items || jsonb_build_object('s', f.s, 't', left(substring(it from '<title>(.*?)</title>'), 300), 'l', left(btrim(substring(it from '<link>(.*?)</link>')), 500), 'd', substring(it from '<pubDate>(.*?)</pubDate>'), 'i', left(coalesce(substring(it from '(?:media:content|media:thumbnail|enclosure)[^>]*?url="(https://[^"]+)"'), substring(it from '<img[^>]*?src="(https://[^"]+)"'), ''), 600));
         n := n + 1;
       end loop;
     exception when others then null; end;
